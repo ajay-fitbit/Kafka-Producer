@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.30611.23
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Kafka-Producer", "Kafka-Producer\Kafka-Producer.csproj", "{969A8574-0384-4C91-9591-1CB1912116D8}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{969A8574-0384-4C91-9591-1CB1912116D8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{969A8574-0384-4C91-9591-1CB1912116D8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{969A8574-0384-4C91-9591-1CB1912116D8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{969A8574-0384-4C91-9591-1CB1912116D8}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {35DDDFB7-3680-4491-B4DD-DFDE4C13CCA5}
+	EndGlobalSection
+EndGlobal
