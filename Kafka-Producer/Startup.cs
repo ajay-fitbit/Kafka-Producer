@@ -27,9 +27,17 @@ namespace Kafka_Producer
         public void ConfigureServices(IServiceCollection services)
         {
             //Kafka - Producer Config
-            var producerConfig = new ProducerConfig();
-            Configuration.Bind("producer", producerConfig);
-            services.AddSingleton<ProducerConfig>(producerConfig);
+            var config = new ProducerConfig
+            {
+                BootstrapServers = "SASL_SSL://pkc-ldvmy.centralus.azure.confluent.cloud:9092",
+                SecurityProtocol = SecurityProtocol.SaslSsl,
+                SaslMechanism = SaslMechanism.Plain,
+                SaslPassword = "fKxTx8FcLrzo7rZfOJWMNwt+IpT6zq35ztjfAIdFzoBXsduOFRkf6Xh0+MMlbjuu",
+                SaslUsername = "4ZLET37JRARG5NXP"
+            };
+            //var producerConfig = new ProducerConfig();
+            Configuration.Bind("producer", config);
+            services.AddSingleton<ProducerConfig>(config);
 
             services.AddControllers();
         }
