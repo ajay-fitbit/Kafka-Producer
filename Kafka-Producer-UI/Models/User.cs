@@ -22,8 +22,8 @@ namespace Kafka_Producer_UI.Models
         public string Zip { get; set; }
         public string Phone { get; set; }
         public string Email { get; set; }
+        public char IsActive { get; set; }
         /*
-        public bool IsActive { get; set; }
         public DateTime EntryDate { get; set; }
         public DateTime EndDate { get; set; }
         public string AccountType { get; set; }
