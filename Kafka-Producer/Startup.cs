@@ -47,7 +47,9 @@ namespace Kafka_Producer
                 SecurityProtocol = SecurityProtocol.SaslSsl,
                 SaslMechanism = SaslMechanism.Plain,
                 SaslPassword = "fKxTx8FcLrzo7rZfOJWMNwt+IpT6zq35ztjfAIdFzoBXsduOFRkf6Xh0+MMlbjuu",
-                SaslUsername = "4ZLET37JRARG5NXP"
+                SaslUsername = "4ZLET37JRARG5NXP",
+                EnableAutoCommit = false,
+                AutoOffsetReset = AutoOffsetReset.Earliest
             };
 
             //var producerConfig = new ProducerConfig();

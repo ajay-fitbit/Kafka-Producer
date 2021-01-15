@@ -43,13 +43,17 @@ namespace Kafka_Producer_UI.Controllers
         public IActionResult Create(User user)
         {
             HttpClient client = _api.Initial();
-            var postTask = client.PostAsJsonAsync<User>("api/Producer/send?topic=kafka-test", user);
+            user.UserId = Guid.NewGuid().ToString();
+            var postTask = client.PostAsJsonAsync<User>("api/Producer/send?topic=NewUserCreationRequest", user);
             postTask.Wait();
 
             var result = postTask.Result;
             if (result.IsSuccessStatusCode)
             {
                 return RedirectToAction("Index");
+            }else
+            {
+                ViewBag.Msg = result.Content;
             }
 
             return View();

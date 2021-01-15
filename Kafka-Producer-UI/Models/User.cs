@@ -8,13 +8,27 @@ namespace Kafka_Producer_UI.Models
 {
     public class User
     {
-        public int UserId { get; set; }
+        public string UserId { get; set; }
         [Required]
-        public string Name { get; set; }
+        public string FirstName { get; set; }
         [Required]
+        public string LastName { get; set; }
+        [Required]
+        public string CompanyName { get; set; }
         public string Address { get; set; }
-        [Required]
-        public string Contact { get; set; }
-        
+        public string City { get; set; }
+        public string County { get; set; }
+        public string State { get; set; }
+        public string Zip { get; set; }
+        public string Phone { get; set; }
+        public string Email { get; set; }
+        /*
+        public bool IsActive { get; set; }
+        public DateTime EntryDate { get; set; }
+        public DateTime EndDate { get; set; }
+        public string AccountType { get; set; }
+        public string UserName { get; set; }
+        public string PWD { get; set; }
+        */
     }
 }

@@ -25,12 +25,22 @@ namespace Kafka_Producer.Controllers
         [HttpPost("send")]
         public async Task<ActionResult> Get(string topic, [FromBody]Users user)
         {
+            string Msg = "";
             string serializedEmployee = JsonConvert.SerializeObject(user);
-            using(var producer=new ProducerBuilder<Null, string>(_config).Build())
+            try
             {
-                await producer.ProduceAsync(topic, new Message<Null, string> { Value = serializedEmployee });
-                producer.Flush(TimeSpan.FromSeconds(10));
-                return Ok(true);
+                using (var producer = new ProducerBuilder<Null, string>(_config).Build())
+                {
+                    await producer.ProduceAsync(topic, new Message<Null, string> { Value = serializedEmployee })
+                        .ContinueWith(t => t.IsFaulted
+                            ? Msg = $"error producing message: {t.Exception.Message}"
+                            : Msg = $"produced to: {t.Result.TopicPartitionOffset}");
+                    producer.Flush(TimeSpan.FromSeconds(10));
+                    return Ok(Msg);
+                }
+            }catch (ProduceException<string, string> e)
+            {
+                return Ok($"Failed to Deliver msg: {e.Message} [{e.Error.Code}]");
             }
         }
     }
